@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-11-30 17:22",
+ "atualizado_em": "2026-11-30 17:38",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
   "2026-10-06": {
@@ -774,10 +774,21 @@
    }
   },
   "2026-11-29": {
-   "lido_em": "2026-11-30 07:42",
+   "lido_em": "2026-11-30 17:38",
    "origem": "robô",
    "sem_leitura": [],
-   "produtos": {}
+   "produtos": {
+    "Audileaf": 1,
+    "BakingSlim": 4,
+    "BreathEaseX": 1,
+    "BullSodaRise": 2,
+    "Marobrain": 1,
+    "NailsCleanPro": 2,
+    "Nervolyn": 3,
+    "PressureCalmX": 1,
+    "SodaHorsePeak": 5,
+    "Vigorlong": 1
+   }
   }
  }
 }
