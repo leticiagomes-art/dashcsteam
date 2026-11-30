@@ -1907,34 +1907,30 @@ function renderFila() {
       ${[['', 'Todas'], ['BuyGoods', '🛒 BuyGoods'], ['Freshdesk', '🎫 Freshdesk (todos)'], ['FD-BuyGoods', '🎫 Freshdesk · BuyGoods'], ['FD-Digistore', '🟣 Freshdesk · Digistore']].map(([v, n]) => `<button class="pbtn${filaPlat === v ? ' active' : ''}" onclick="setFilaPlat('${v}')">${n}</button>`).join('')}
     </div>
     <div style="overflow-x:auto"><table class="data-table fila-table">
-      <thead><tr><th></th><th>Ticket</th><th>Helpdesk</th><th>Atendente</th><th>Espera</th><th>Pedido</th><th>Rastreio</th><th>Alerta</th><th>Pedidos</th><th>Cliente</th></tr></thead>
+      <thead><tr><th></th><th>Ticket · cliente</th><th>Atendente</th><th>Espera</th><th>Pedido · rastreio</th><th>Alerta</th></tr></thead>
       <tbody>${lista.map((r, i) => {
         const h = Number(r.espera_h), cor = h >= LIM ? '#ff3b30' : h >= LIM - 4 ? '#ff9500' : 'var(--text)';
         const al = [r.problema, r.reembolso].filter(Boolean).join(' · ');
         const ok = resp(r);
-        const hd = `<span class="fila-chip" style="white-space:nowrap;font-weight:700;${fdDigi(r) ? 'color:#af52de;border-color:#af52de' : r.plataforma === 'Freshdesk' ? 'color:#007aff;border-color:#007aff' : 'color:#ff9500;border-color:#ff9500'}">${fdDigi(r) ? '🟣 Freshdesk · Digistore' : r.plataforma === 'Freshdesk' ? '🎫 Freshdesk · BuyGoods' : '🛒 BuyGoods'}</span>`;
+        const hd = `<span title="${fdDigi(r) ? 'Freshdesk · Digistore' : r.plataforma === 'Freshdesk' ? 'Freshdesk · BuyGoods' : 'Helpdesk BuyGoods'}">${fdDigi(r) ? '🟣' : r.plataforma === 'Freshdesk' ? '🎫' : '🛒'}</span>`;
+        const cli = r.cliente_link ? ` · ${filaLink(r.cliente_link, 'ver cliente')}` : '';
         const mc = (r.mesmo_cliente || []).map(m => `${m.plataforma === 'Freshdesk' ? '🎫' : '🛒'} ${filaLink(m.link, m.ticket)} ${m.atendente !== r.atendente ? `<span style="color:#ff9500;font-weight:700">com ${filaEsc(m.atendente)}</span>` : `<span style="color:var(--muted)">(também seu)</span>`}`).join(' · ');
         const mcLinha = mc ? `<div style="font-size:10px;margin-top:3px;white-space:normal">🔗 mesmo cliente: ${mc}</div>` : '';
         const botao = `<button class="pbtn${ok ? ' active' : ''}" style="padding:3px 10px;font-size:11px;white-space:nowrap;${ok ? 'background:#34c759;border-color:#34c759' : ''}" onclick="filaResp(${i})" title="${ok ? 'desfazer' : 'marca como respondido até a próxima leitura do robô'}">${ok ? '✓ respondido' : '✓ respondi'}</button>`;
         if (ok) return `<tr style="background:rgba(52,199,89,.12)">
           <td>${botao}</td>
-          <td style="white-space:nowrap">${filaLink(r.ticket_link, r.ticket)}</td>
-          <td>${hd}</td>
+          <td style="white-space:nowrap">${hd} ${filaLink(r.ticket_link, r.ticket)}</td>
           <td style="color:${agColor(r.atendente)};font-weight:600;white-space:nowrap">${filaEsc(r.atendente)}</td>
-          <td colspan="6" style="color:var(--muted);font-size:11px">o robô confirma na próxima leitura (de hora em hora) e o ticket sai da lista</td>
+          <td colspan="3" style="color:var(--muted);font-size:11px">o robô confirma na próxima leitura (de hora em hora) e o ticket sai da lista</td>
         </tr>`;
         return `<tr>
           <td>${botao}</td>
-          <td><span style="white-space:nowrap">${filaLink(r.ticket_link, r.ticket)}${r.comentario_interno ? ' <span title="a última mensagem do time foi comentário interno: o cliente não recebeu">⚠️</span>' : ''}</span>${mcLinha}</td>
-          <td>${hd}</td>
-          <td style="color:${agColor(r.atendente)};font-weight:600;white-space:nowrap">${filaEsc(r.atendente)}${r.clamado === 'sim' ? '' : ' <span style="color:var(--muted);font-weight:400;font-size:10px">(sem claim)</span>'}</td>
-          <td style="color:${cor};font-weight:${h >= LIM ? 700 : 500};white-space:nowrap">${filaEsc(r.espera)}</td>
-          <td style="white-space:nowrap;${naoEnv(r) ? 'color:#007aff;font-weight:600' : r.pedido ? '' : 'color:var(--muted)'}">${filaEsc(r.pedido || (r.cliente_link ? '' : (r.buscado === false ? 'buscando…' : 'não achado')))}</td>
-          <td style="white-space:nowrap">${r.rastreio_link ? filaLink(r.rastreio_link, 'rastrear ' + (r.transportadora || '')) : ''}</td>
+          <td style="min-width:150px"><span style="white-space:nowrap">${hd} ${filaLink(r.ticket_link, r.ticket)}${r.comentario_interno ? ' <span title="a última mensagem do time foi comentário interno: o cliente não recebeu">⚠️</span>' : ''}${cli}</span>${mcLinha}</td>
+          <td style="color:${agColor(r.atendente)};font-weight:600;white-space:nowrap">${filaEsc(r.atendente)}${r.clamado === 'sim' ? '' : '<div style="color:var(--muted);font-weight:400;font-size:10px">(sem claim)</div>'}</td>
+          <td style="color:${cor};font-weight:${h >= LIM ? 700 : 500};font-size:12px;max-width:130px;white-space:normal">${filaEsc(r.espera)}</td>
+          <td style="max-width:220px;white-space:normal;font-size:12px"><span style="${naoEnv(r) ? 'color:#007aff;font-weight:600' : r.pedido ? '' : 'color:var(--muted)'}">${filaEsc(r.pedido || (r.cliente_link ? '' : (r.buscado === false ? 'buscando…' : 'não achado')))}</span>${r.n_pedidos ? ` <span style="color:var(--muted);font-size:10px">(${r.n_pedidos} pedido${r.n_pedidos > 1 ? 's' : ''})</span>` : ''}${r.rastreio_link ? `<div>${filaLink(r.rastreio_link, 'rastrear ' + (r.transportadora || ''))}</div>` : ''}</td>
           <td class="fila-alerta" style="color:#ff3b30">${filaEsc(al)}</td>
-          <td style="color:var(--muted)">${r.n_pedidos || ''}</td>
-          <td style="white-space:nowrap">${r.cliente_link ? filaLink(r.cliente_link, 'ver cliente') : ''}</td>
-        </tr>`; }).join('') || '<tr><td colspan="10"style="color:var(--muted)">Nenhum ticket esperando resposta 🎉</td></tr>'}</tbody>
+        </tr>`; }).join('') || '<tr><td colspan="6" style="color:var(--muted)">Nenhum ticket esperando resposta 🎉</td></tr>'}</tbody>
     </table></div>
     <div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5">
       ℹ️ <strong>Como ler:</strong> ordem de resposta: 1) 🛒 helpdesk da BuyGoods, 2) 🟣 Freshdesk da Digistore, 3) 🎫 Freshdesk dos demais; dentro de cada grupo, mais antigo primeiro. <strong>Espera</strong> em horas úteis (seg–sex) desde a última mensagem do cliente; vermelho = acima de 24h.
