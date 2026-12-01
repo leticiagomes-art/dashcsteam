@@ -1916,7 +1916,9 @@ function renderFila() {
         const venc = h >= LIM ? '<div style="font-size:9px;color:#ff3b30;font-weight:700;margin-top:2px">VENCIDO</div>' : '';
         const cli = r.cliente_link ? ` · ${filaLink(r.cliente_link, 'ver cliente')}` : '';
         const mc = (r.mesmo_cliente || []).map(m => `${m.plataforma === 'Freshdesk' ? '🎫' : '🛒'} ${filaLink(m.link, m.ticket)} ${m.atendente !== r.atendente ? `<span style="color:#ff9500;font-weight:700">com ${filaEsc(m.atendente)}</span>` : `<span style="color:var(--muted)">(também seu)</span>`}`).join(' · ');
-        const mcLinha = mc ? `<div style="font-size:10px;margin-top:3px;white-space:normal">🔗 mesmo cliente: ${mc}</div>` : '';
+        const dp = r.duplicata_de;
+        const dupLinha = dp ? `<div style="font-size:10px;margin-top:3px;white-space:normal;color:#ff9500;font-weight:700">🔗 ${dp.mesclar ? 'DUPLICATA: responda no' : 'mesmo cliente no'} ${filaLink(dp.link, dp.ticket)} (${dp.atendente === r.atendente ? 'também seu' : 'com ' + filaEsc(dp.atendente)})${dp.mesclar ? ' e mescle este nele' : ' — Digistore: não mescle, responda cada um'}</div>` : '';
+        const mcLinha = dupLinha + (mc ?`<div style="font-size:10px;margin-top:3px;white-space:normal">🔗 mesmo cliente: ${mc}</div>` : '');
         const botao = `<button class="pbtn${ok ? ' active' : ''}" style="padding:3px 10px;font-size:11px;white-space:nowrap;${ok ? 'background:#34c759;border-color:#34c759' : ''}" onclick="filaResp(${i})" title="${ok ? 'desfazer' : 'marca como respondido até a próxima leitura do robô'}">${ok ? '✓ respondido' : '✓ respondi'}</button>`;
         if (ok) return `<tr style="background:rgba(52,199,89,.12)">
           <td>${botao}</td>
@@ -1936,7 +1938,7 @@ function renderFila() {
         </tr>`; }).join('') || '<tr><td colspan="7" style="color:var(--muted)">Nenhum ticket esperando resposta 🎉</td></tr>'}</tbody>
     </table></div>
     <div style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5">
-      ℹ️ <strong>Como ler:</strong> ordem de resposta: primeiro os <strong style="color:#ff3b30">vencidos</strong> (24h úteis ou mais, de qualquer helpdesk), do mais antigo ao mais novo; depois 1) 🛒 helpdesk da BuyGoods, 2) 🟣 Freshdesk da Digistore, 3) 🎫 Freshdesk dos demais, mais antigo primeiro em cada grupo. <strong>Espera</strong> em horas úteis (seg–sex) desde a última mensagem do cliente; vermelho = acima de 24h.
+      ℹ️ <strong>Como ler:</strong> ordem de resposta: primeiro os <strong style="color:#ff3b30">vencidos</strong> (24h úteis ou mais, de qualquer helpdesk), do mais antigo ao mais novo; depois 1) 🛒 helpdesk da BuyGoods, 2) 🟣 Freshdesk da Digistore, 3) 🎫 Freshdesk dos demais, mais antigo primeiro em cada grupo. As <strong style="color:#ff9500">DUPLICATAS</strong> do Freshdesk (mesmo cliente em 2+ tickets) ficam no fim: responda no ticket mais antigo do cliente e mescle a duplicata nele (Digistore não se mescla). <strong>Espera</strong> em horas úteis (seg–sex) desde a última mensagem do cliente; vermelho = acima de 24h.
       "(sem claim)" = parte que o robô deu a essa pessoa para clamar.
       <strong>Pedido</strong> = o mais recente do cliente na BuyGoods (lido pelo robô, vale por até 24h). ⚠️ = a última mensagem do time foi comentário interno.
       <strong>🔗 mesmo cliente</strong> = o mesmo cliente tem outro ticket esperando (no outro helpdesk ou em outro produto); em laranja, está com outra pessoa: combinem quem responde.
