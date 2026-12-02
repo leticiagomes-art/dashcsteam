@@ -521,6 +521,7 @@ body {
       <div id="fila-meta" style="font-size:11px;color:var(--muted)"></div>
     </div>
     <div class="kpi-grid" id="fila-kpis" style="margin-bottom:16px"></div>
+    <div id="fila-vence" style="margin-bottom:16px"></div>
     <div class="agent-row" id="fila-agents" style="margin-bottom:16px"></div>
     <div class="sec-card" id="fila-lista" style="margin-bottom:16px"></div>
   </div>
@@ -1868,8 +1869,14 @@ function renderFila() {
   ]);
   // mesmo aviso do Slack: vence em ate 4h uteis (20h+ de espera), com quem esta o ticket
   const vencendo = rows.filter(vence).sort((a, b) => Number(b.espera_h) - Number(a.espera_h));
-  if (vencendo.length) document.getElementById('fila-kpis').innerHTML += `<div class="sec-card" style="margin-top:10px;border-left:4px solid #ff9500;font-size:13px">
-    ⏳ <strong>Vencem em até 4h úteis (${vencendo.length}):</strong> ${vencendo.map(r => `${filaLink(r.ticket_link, r.ticket)} (${filaEsc(r.espera)}, <span style="color:${agColor(r.atendente)};font-weight:700">${filaEsc(r.atendente)}</span>${r.clamado === 'não' || /não/.test(r.clamado || '') ? ', sem claim' : ''})`).join(' · ')}</div>`;
+  // 02/12 (Natalia): fora da grade dos cards (esticava a linha toda); resumo por atendente + lista recolhida
+  const porAg = {};
+  vencendo.forEach(r => { porAg[r.atendente] = (porAg[r.atendente] || 0) + 1; });
+  document.getElementById('fila-vence').innerHTML = !vencendo.length ? '' :
+    `<details class="sec-card" style="border-left:4px solid #ff9500;font-size:13px;padding:10px 14px">
+      <summary style="cursor:pointer">⏳ <strong>Vencem em até 4h úteis: ${vencendo.length}</strong> · ${Object.entries(porAg).sort((x, y) => y[1] - x[1]).map(([ag, n]) => `<span style="color:${agColor(ag)};font-weight:700">${filaEsc(ag)} ${n}</span>`).join(' · ')} <span style="color:var(--muted)">(clique para ver)</span></summary>
+      <div style="margin-top:8px;line-height:1.7">${vencendo.map(r => `${filaLink(r.ticket_link, r.ticket)} (${filaEsc(r.espera)}, <span style="color:${agColor(r.atendente)};font-weight:700">${filaEsc(r.atendente)}</span>${r.clamado === 'não' || /não/.test(r.clamado || '') ? ', sem claim' : ''})`).join(' · ')}</div>
+    </details>`;
   const ags = [...AGENTS, ...[...new Set(rows.map(r => r.atendente))].filter(a => !AGENTS.includes(a)).sort()];
   window._filaAgs = ags;
   document.getElementById('fila-agents').innerHTML = ags.map((ag, i) => {
