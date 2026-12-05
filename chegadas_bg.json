@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-05 07:16",
+ "atualizado_em": "2026-12-05 07:29",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
   "2026-10-06": {
@@ -840,6 +840,19 @@
     "SodaHorsePeak": 1,
     "VigorTitan": 1,
     "Vigorlong": 2
+   }
+  },
+  "2026-12-04": {
+   "lido_em": "2026-12-05 07:29",
+   "origem": "robô",
+   "sem_leitura": [],
+   "produtos": {
+    "Audileaf": 2,
+    "BullSodaRise": 1,
+    "IronPulseX": 1,
+    "Marobrain": 3,
+    "Nervumin": 1,
+    "SodaHorsePeak": 2
    }
   }
  }
