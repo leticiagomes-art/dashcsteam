@@ -1,19 +1,7 @@
 {
- "atualizado_em": "2026-12-05 07:29",
+ "atualizado_em": "2026-12-08 07:38",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
-  "2026-10-06": {
-   "lido_em": "2026-10-21 16:59",
-   "origem": "Painel de Tickets BG (aba Dados, manual)",
-   "sem_leitura": [],
-   "produtos": {
-    "SodaHorsePeak": 14,
-    "NervoLyn": 2,
-    "AudiLeaf": 7,
-    "BreatheaseX": 5,
-    "FloraNew": 2
-   }
-  },
   "2026-10-07": {
    "lido_em": "2026-10-21 16:59",
    "origem": "Painel de Tickets BG (aba Dados, manual)",
@@ -853,6 +841,21 @@
     "Marobrain": 3,
     "Nervumin": 1,
     "SodaHorsePeak": 2
+   }
+  },
+  "2026-12-06": {
+   "lido_em": "2026-12-08 07:38",
+   "origem": "robô",
+   "sem_leitura": [],
+   "produtos": {
+    "Audileaf": 5,
+    "BreathEaseX": 2,
+    "BullSodaRise": 3,
+    "FloraNew": 2,
+    "Marobrain": 1,
+    "Nervolyn": 4,
+    "SodaHorsePeak": 3,
+    "VigorTitan": 1
    }
   }
  }
