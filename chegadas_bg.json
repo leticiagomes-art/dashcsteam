@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-08 07:38",
+ "atualizado_em": "2026-12-08 07:53",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
   "2026-10-07": {
@@ -856,6 +856,27 @@
     "Nervolyn": 4,
     "SodaHorsePeak": 3,
     "VigorTitan": 1
+   }
+  },
+  "2026-12-07": {
+   "lido_em": "2026-12-08 07:53",
+   "origem": "robô",
+   "sem_leitura": [
+    "NeuroRetine",
+    "Oatzem"
+   ],
+   "produtos": {
+    "AlphaErec": 1,
+    "Audileaf": 1,
+    "BakingSlim": 1,
+    "BreathEaseX": 4,
+    "FloraNew": 1,
+    "LipoVive": 1,
+    "Marobrain": 1,
+    "MatchaGlide": 1,
+    "NailsCleanPro": 4,
+    "SodaHorsePeak": 1,
+    "Visium Pro": 1
    }
   }
  }
