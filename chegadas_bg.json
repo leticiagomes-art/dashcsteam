@@ -1,21 +1,7 @@
 {
- "atualizado_em": "2026-12-08 07:53",
+ "atualizado_em": "2026-12-09 07:20",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
-  "2026-10-07": {
-   "lido_em": "2026-10-21 16:59",
-   "origem": "Painel de Tickets BG (aba Dados, manual)",
-   "sem_leitura": [],
-   "produtos": {
-    "SodaHorsePeak": 32,
-    "NervoLyn": 5,
-    "AudiLeaf": 7,
-    "MaroBrain": 1,
-    "BreatheaseX": 6,
-    "BakingSlim": 1,
-    "VigorLong": 1
-   }
-  },
   "2026-10-08": {
    "lido_em": "2026-10-21 16:59",
    "origem": "Painel de Tickets BG (aba Dados, manual)",
@@ -859,24 +845,24 @@
    }
   },
   "2026-12-07": {
-   "lido_em": "2026-12-08 07:53",
+   "lido_em": "2026-12-09 07:20",
    "origem": "robô",
-   "sem_leitura": [
-    "NeuroRetine",
-    "Oatzem"
-   ],
+   "sem_leitura": [],
    "produtos": {
     "AlphaErec": 1,
-    "Audileaf": 1,
-    "BakingSlim": 1,
-    "BreathEaseX": 4,
+    "Audileaf": 5,
+    "BakingSlim": 2,
+    "BreathEaseX": 8,
+    "BullSodaRise": 3,
     "FloraNew": 1,
     "LipoVive": 1,
-    "Marobrain": 1,
+    "Marobrain": 6,
     "MatchaGlide": 1,
-    "NailsCleanPro": 4,
-    "SodaHorsePeak": 1,
-    "Visium Pro": 1
+    "NailsCleanPro": 8,
+    "Nervolyn": 3,
+    "SodaHorsePeak": 4,
+    "VigorTitan": 1,
+    "Visium Pro": 2
    }
   }
  }
