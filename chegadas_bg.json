@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-09 07:20",
+ "atualizado_em": "2026-12-09 07:38",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
   "2026-10-08": {
@@ -863,6 +863,22 @@
     "SodaHorsePeak": 4,
     "VigorTitan": 1,
     "Visium Pro": 2
+   }
+  },
+  "2026-12-08": {
+   "lido_em": "2026-12-09 07:38",
+   "origem": "robô",
+   "sem_leitura": [],
+   "produtos": {
+    "BakingSlim": 1,
+    "BreathEaseX": 4,
+    "Marobrain": 3,
+    "NailsCleanPro": 2,
+    "Nervolyn": 2,
+    "Prostafense": 1,
+    "SodaHorsePeak": 6,
+    "VigorTitan": 1,
+    "Visium Pro": 1
    }
   }
  }
