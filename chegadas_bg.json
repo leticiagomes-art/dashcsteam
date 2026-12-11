@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-11 07:22",
+ "atualizado_em": "2026-12-11 07:35",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
   "2026-10-10": {
@@ -866,6 +866,18 @@
     "PressureCalmX": 3,
     "SodaHorsePeak": 5,
     "Vigorlong": 2,
+    "Visium Pro": 1
+   }
+  },
+  "2026-12-10": {
+   "lido_em": "2026-12-11 07:35",
+   "origem": "robô",
+   "sem_leitura": [],
+   "produtos": {
+    "BreathEaseX": 1,
+    "BullSodaRise": 3,
+    "Nervolyn": 1,
+    "SodaHorsePeak": 3,
     "Visium Pro": 1
    }
   }
