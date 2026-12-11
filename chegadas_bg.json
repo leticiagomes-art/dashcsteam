@@ -1,21 +1,7 @@
 {
- "atualizado_em": "2026-12-10 07:24",
+ "atualizado_em": "2026-12-11 07:22",
  "fonte": "contagens do helpdesk BuyGoods",
  "dias": {
-  "2026-10-09": {
-   "lido_em": "2026-10-21 16:59",
-   "origem": "Painel de Tickets BG (aba Dados, manual)",
-   "sem_leitura": [],
-   "produtos": {
-    "SodaHorsePeak": 6,
-    "BreatheaseX": 6,
-    "NervoLyn": 1,
-    "MaroBrain": 7,
-    "AudiLeaf": 6,
-    "Prostafense": 2,
-    "FloraNew": 3
-   }
-  },
   "2026-10-10": {
    "lido_em": "2026-10-21 16:59",
    "origem": "Painel de Tickets BG (aba Dados, manual)",
@@ -861,6 +847,25 @@
     "SodaHorsePeak": 7,
     "VigorTitan": 1,
     "Vigorlong": 1,
+    "Visium Pro": 1
+   }
+  },
+  "2026-12-09": {
+   "lido_em": "2026-12-11 07:22",
+   "origem": "robô",
+   "sem_leitura": [],
+   "produtos": {
+    "BakingSlim": 1,
+    "BreathEaseX": 1,
+    "DM Gummies": 1,
+    "FloraNew": 1,
+    "LipoVive": 1,
+    "Marobrain": 3,
+    "NailsCleanPro": 5,
+    "Nervolyn": 3,
+    "PressureCalmX": 3,
+    "SodaHorsePeak": 5,
+    "Vigorlong": 2,
     "Visium Pro": 1
    }
   }
